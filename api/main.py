@@ -33,6 +33,8 @@ MODELS_DIR = BASE_DIR/"models"
 FEATURES = [
     "Gender",
     "Age",
+    "Height",
+    "Weight",
     "family_history_with_overweight",
     "FAVC",
     "FCVC",
@@ -88,6 +90,8 @@ class ObesityInput(BaseModel):
     #champs numerique
 
     Age:float=Field(ge=14,le=100)
+    Height: float=Field(ge=1.4,le=2.1)
+    Weight:float=Field(ge=35,le=200)
     FCVC:float=Field(ge=1,le=3)
     NCP:float=Field(ge=1,le=4)
     CH2O:float=Field(ge=1,le=3)

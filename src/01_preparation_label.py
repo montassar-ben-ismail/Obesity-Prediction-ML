@@ -10,7 +10,7 @@ RAW_PATH = "data/raw/ObesityDataSet_raw_and_data_sinthetic.csv"
 PROCESSED_PATH = "data/processed/obesity_cleaned.csv"
 
 # Création du dossier processed s'il n'existe pas
-os.makedirs("../data/processed", exist_ok=True)
+os.makedirs("data/processed", exist_ok=True)
 
 # Chargement
 df = pd.read_csv(RAW_PATH)

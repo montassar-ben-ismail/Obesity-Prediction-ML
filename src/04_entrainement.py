@@ -9,9 +9,9 @@ import joblib
 import numpy as np
 from sklearn.base import clone
 from sklearn.ensemble import (
-    ExtraTreesClassifier,
     GradientBoostingClassifier,
     RandomForestClassifier,
+    HistGradientBoostingClassifier
 )
 from sklearn.metrics import accuracy_score, classification_report
 from sklearn.model_selection import cross_val_score
@@ -49,24 +49,23 @@ print(f"Test       : {X_test.shape}")
 # Definition des modeles
 models = {
     "Random_Forest": RandomForestClassifier(
-        n_estimators=200,
-        random_state=42
+        n_estimators=300,
+        random_state=42,
+        n_jobs=-1
     ),
     "Gradient_Boosting": GradientBoostingClassifier(
         random_state=42
     ),
     "XGBoost": XGBClassifier(
         eval_metric="mlogloss",
-        random_state=42
+        random_state=42,
+        n_jobs=-1
     ),
     "Decision_Tree": DecisionTreeClassifier(
         random_state=42
     ),
-    "Extra_Tree": ExtraTreesClassifier(
-        n_estimators=300,
-        random_state=42,
-        n_jobs=-1
-    ),
+     "HistGradientBoosting": HistGradientBoostingClassifier(
+        random_state=42),
 }
 
 

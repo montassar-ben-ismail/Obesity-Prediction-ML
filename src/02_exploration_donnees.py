@@ -8,7 +8,7 @@ import seaborn as sns
 import os
 
 # Création dossier figures
-os.makedirs("../figures", exist_ok=True)
+os.makedirs("figures", exist_ok=True)
 
 df = pd.read_csv("data/processed/obesity_cleaned.csv")
 

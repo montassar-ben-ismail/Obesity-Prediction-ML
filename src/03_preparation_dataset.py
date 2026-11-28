@@ -22,8 +22,6 @@ os.makedirs("data/processed", exist_ok=True)
 df = pd.read_csv("data/processed/obesity_cleaned.csv")
 
 
-# Suppression de Height et Weight pour éviter le data leakage
-df = df.drop(["Height", "Weight"], axis=1)
 
 print("Colonnes utilisées :")
 print(df.columns.tolist())
@@ -50,6 +48,8 @@ print(dict(zip(
 # Définition des colonnes
 numeric_features = [
     "Age",
+    "Height",
+    "Weight",
     "FCVC",
     "NCP",
     "CH2O",
