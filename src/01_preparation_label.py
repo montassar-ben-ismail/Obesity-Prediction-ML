@@ -21,7 +21,7 @@ print("\nValeurs manquantes :")
 print(df.isnull().sum())
 
 # Suppression des lignes nulles
-df_clean = df.dropna()
+df_clean = df.dropna().copy()
 print(f"\nShape après suppression des nulls : {df_clean.shape}")
 print(f"Lignes supprimées : {df.shape[0] - df_clean.shape[0]}")
 

@@ -1,0 +1,10 @@
+Modele,CV_accuracy,Val_accuracy,Test_accuracy,Test_F1_macro
+HistGradientBoosting,0.837,0.8562,0.8567,0.8521
+XGBoost,0.8356,0.8498,0.8408,0.8366
+Random_Forest,0.8411,0.8371,0.8503,0.8456
+Gradient_Boosting,0.8014,0.8051,0.8185,0.8137
+SVM,0.7541,0.7732,0.7548,0.7477
+KNN,0.7267,0.722,0.7548,0.7369
+Decision_Tree,0.7212,0.7157,0.7516,0.7414
+Logistic_Regression,0.5959,0.6294,0.6274,0.6081
+Naive_Bayes,0.4842,0.4824,0.4554,0.3812
