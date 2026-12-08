@@ -134,7 +134,7 @@ def predict(data:ObesityInput):
     #trie les 7 classes de la probabilité la plus forte a la plus faible
 
 
-    #repose JSON renvoyer au frontend
+    #reponse JSON renvoyer au frontend
     return{
         "prediction":prediction,
         "predictionFr":LABEL_FR.get(prediction,prediction),
