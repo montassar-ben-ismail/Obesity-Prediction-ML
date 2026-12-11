@@ -1,9 +1,17 @@
-pandas
-numpy
-matplotlib
-seaborn
-scikit-learn
-xgboost
-joblib
-shap
-jupyter
+# Données / Machine Learning
+pandas==3.1.1
+numpy==2.5.4
+scikit-learn==1.9.1
+joblib==1.6.0
+xgboost==3.4.1
+shap==0.54.1
+
+# Visualisation / notebooks
+matplotlib==3.11.2
+seaborn==0.13.2
+jupyter==1.1.1
+
+# API
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
