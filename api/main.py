@@ -28,11 +28,11 @@ MODELS_DIR = BASE_DIR / "models"
 # dossier qui contient preprocessor.pkl, class_order.pkl et best_model_41.pkl
 
 # fournir exactement les mêmes noms de features que le dataset d'entraînement.
-# Height et Weight sont VOLONTAIREMENT absents : la cible est calculée à partir
-# de l'IMC (poids / taille²), les utiliser reviendrait à appliquer une formule.
+# Height, Weight et Age sont VOLONTAIREMENT absents :
+# - la cible est calculée à partir de l'IMC (poids / taille²) ;
+# - Age a été retiré des features du projet.
 FEATURES = [
     "Gender",
-    "Age",
     "family_history_with_overweight",
     "FAVC",
     "FCVC",
@@ -70,7 +70,7 @@ CLASSES = [str(c) for c in joblib.load(MODELS_DIR / "class_order.pkl")]
 class ObesityInput(BaseModel):
 
     # extra="forbid" : si le client envoie un champ inconnu (par exemple
-    # Height ou Weight), fastapi renvoie une erreur 422 au lieu de l'ignorer
+    # Height, Weight ou Age), fastapi renvoie une erreur 422 au lieu de l'ignorer
     model_config = ConfigDict(extra="forbid")
 
     # les champs catégoriels
@@ -85,7 +85,6 @@ class ObesityInput(BaseModel):
     MTRANS: Literal["Automobile", "Bike", "Motorbike", "Public_Transportation", "Walking"]
 
     # champs numeriques (mêmes échelles que le dataset)
-    Age: float = Field(ge=14, le=100)
     FCVC: float = Field(ge=1, le=3)
     NCP: float = Field(ge=1, le=4)
     CH2O: float = Field(ge=1, le=3)
@@ -107,7 +106,7 @@ def health():
 # route de prédiction
 @app.post("/predict")
 def predict(data: ObesityInput):
-    # reçoit les 14 features, applique le préprocesseur, lance le modèle
+    # reçoit les 13 features, applique le préprocesseur, lance le modèle
     # et renvoie la classe prédite
 
     row = pd.DataFrame([data.model_dump()], columns=FEATURES)
@@ -115,7 +114,7 @@ def predict(data: ObesityInput):
     # on impose FEATURES comme ordre des colonnes
 
     transformed = preprocessor.transform(row)
-    # le préprocesseur applique : StandardScaler sur Age, FCVC, NCP, CH2O, FAF, TUE
+    # le préprocesseur applique : StandardScaler sur FCVC, NCP, CH2O, FAF, TUE
     #                             OneHotEncoder sur les variables catégorielles
 
     probabilities = model.predict_proba(transformed)[0]

@@ -1,7 +1,7 @@
 # ==============================================
 # 3. PRÉPARATION DU DATASET POUR LE ML
 # Répartition : 70% train, 15% validation, 15% test
-# Version SANS Height / Weight (évite la fuite de cible via l'IMC)
+# Version SANS Height / Weight (évite la fuite de cible via l'IMC) ni Age
 # ==============================================
 
 import os
@@ -23,8 +23,10 @@ n_avant = len(df)
 df = df.drop_duplicates().reset_index(drop=True)
 print(f"Doublons supprimés : {n_avant - len(df)}")
 
-# 2) Suppression de Height et Weight : la cible est calculée à partir de l'IMC
-df = df.drop(columns=["Height", "Weight"])
+# 2) Suppression de Height, Weight et Age :
+#    - Height/Weight : la cible est calculée à partir de l'IMC
+#    - Age : retiré des features d'entrée
+df = df.drop(columns=["Height", "Weight", "Age"])
 
 print("Colonnes utilisées :")
 print(df.columns.tolist())
@@ -53,7 +55,7 @@ joblib.dump(CLASS_ORDER, "models/class_order.pkl")
 print("\nClasses :")
 print(class_to_idx)
 
-numeric_features = ["Age", "FCVC", "NCP", "CH2O", "FAF", "TUE"]
+numeric_features = ["FCVC", "NCP", "CH2O", "FAF", "TUE"]
 categorical_features = [
     "Gender",
     "family_history_with_overweight",

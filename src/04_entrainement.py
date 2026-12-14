@@ -96,7 +96,6 @@ for name, model in models.items():
     # Score test (modele entraine sur train seul) : pour le tableau comparatif
     # du rapport uniquement. La SELECTION se fait sur la validation.
     y_test_pred_m = model.predict(X_test)
-
     rows.append(
         {
             "Modele": name,

@@ -12,6 +12,7 @@ import warnings
 
 import joblib
 import numpy as np
+import pandas as pd
 from sklearn.base import clone
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import accuracy_score, cohen_kappa_score, f1_score
@@ -26,8 +27,12 @@ MODELS_DIR = PROJECT_DIR / "models"
 # Passe a False si tu ne veux pas ecraser best_model_41.pkl
 REMPLACER_SI_MEILLEUR = True
 
-# Score de reference du script 04 (validation accuracy)
-BASELINE_VAL_ACC = 0.8562
+# Score de reference du script 04 (validation accuracy), lu dans le tableau
+# comparatif : evite une valeur codee en dur obsolete (ex. apres retrait de Age)
+comparaison = pd.read_csv(MODELS_DIR / "comparaison_modeles.csv")
+BASELINE_VAL_ACC = float(
+    comparaison.set_index("Modele").loc["HistGradientBoosting", "Val_accuracy"]
+)
 
 
 # 1) Chargement des donnees deja pretraitees

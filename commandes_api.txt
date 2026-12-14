@@ -1,0 +1,35 @@
+# API a demarrer dans un premier terminal :
+# uvicorn api.main:app --host 127.0.0.1 --port 8000
+
+# 10 commandes a lancer depuis la racine du projet (2e terminal)
+# Les 5 champs numeriques (FCVC, NCP, CH2O, FAF, TUE) sont des entiers, comme dans le formulaire.
+
+# 1. classe reelle = Insufficient_Weight
+curl.exe -s -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" -d @api/samples/obs01.json
+
+# 2. classe reelle = Normal_Weight
+curl.exe -s -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" -d @api/samples/obs02.json
+
+# 3. classe reelle = Overweight_Level_I
+curl.exe -s -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" -d @api/samples/obs03.json
+
+# 4. classe reelle = Overweight_Level_II
+curl.exe -s -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" -d @api/samples/obs04.json
+
+# 5. classe reelle = Obesity_Type_I
+curl.exe -s -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" -d @api/samples/obs05.json
+
+# 6. classe reelle = Obesity_Type_II
+curl.exe -s -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" -d @api/samples/obs06.json
+
+# 7. classe reelle = Obesity_Type_III
+curl.exe -s -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" -d @api/samples/obs07.json
+
+# 8. classe reelle = Insufficient_Weight
+curl.exe -s -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" -d @api/samples/obs08.json
+
+# 9. classe reelle = Overweight_Level_II
+curl.exe -s -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" -d @api/samples/obs09.json
+
+# 10. classe reelle = Obesity_Type_III
+curl.exe -s -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" -d @api/samples/obs10.json
